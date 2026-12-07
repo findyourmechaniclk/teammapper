@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "offline.yml"
+# Estimated savings: ~2 min/run
+#
 name: Offline Build
 permissions:
   contents: read
@@ -14,6 +19,10 @@ on:
       - 'teammapper-backend/package.json'
       - 'teammapper-backend/config/settings.default.json'
       - '.github/workflows/offline.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     # Adding any other label starts no run.
