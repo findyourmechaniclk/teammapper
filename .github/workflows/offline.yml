@@ -2,6 +2,7 @@ name: Offline Build
 permissions:
   contents: read
 on:
+  workflow_dispatch:
   pull_request:
     # labeled starts the E2E tests when the offline-mode label is added later.
     types: [opened, synchronize, reopened, labeled]
